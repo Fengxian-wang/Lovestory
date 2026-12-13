@@ -1,0 +1,596 @@
+{
+  "site": {
+    "title": "Like_Girl",
+    "version": "v5.2.1",
+    "logoPrefix": "Like_",
+    "logoHighlight": "Girl",
+    "tagline": "爱晨雾漫过青瓦，爱暮色染透篱笆，更爱与君并肩立，看遍这人间烟火里的朝暮与年华。",
+    "boyName": "Ki",
+    "girlName": "Li",
+    "boyAvatar": "/lg/avatar-boy.png",
+    "girlAvatar": "/lg/avatar-girl.png",
+    "startDate": "2022-06-05T00:00:00+08:00",
+    "heroImage": "/lg/bg-cover.png",
+    "icp": "粤ICP备2021037776号",
+    "copyright": "Copyright © 2022 - 2025 Like_Girl All Rights Reserved."
+  },
+  "cards": [
+    {
+      "title": "点点滴滴",
+      "desc": "有人愿意听你碎碎念...",
+      "href": "/little",
+      "icon": "/lg/card/card-1.svg"
+    },
+    {
+      "title": "留言板",
+      "desc": "在这里写下我们的...",
+      "href": "/leaving",
+      "icon": "/lg/card/card-2.svg"
+    },
+    {
+      "title": "关于我们",
+      "desc": "我们之间认识的经...",
+      "href": "/about",
+      "icon": "/lg/card/card-3.svg"
+    },
+    {
+      "title": "Love Photo",
+      "desc": "恋爱相册 记录最美瞬间",
+      "href": "/gallery",
+      "icon": "/lg/card/card-4.svg"
+    },
+    {
+      "title": "Love List",
+      "desc": "恋爱列表 你我之间的约定",
+      "href": "/list",
+      "icon": "/lg/card/card-5.svg"
+    },
+    {
+      "title": "礼物墙",
+      "desc": "从玩偶到戒指",
+      "href": "/gifts",
+      "icon": "/lg/card/card-6.svg"
+    }
+  ],
+  "stories": [
+    {
+      "id": "default-article",
+      "title": "Like_Girl 默认文章语法",
+      "author": "Ki",
+      "date": "2022-11-20",
+      "summary": "这是一篇默认文章，用来演示点点滴滴页面的标题、作者、日期和正文排版。",
+      "content": "<p>这里可以写你们的故事。Like_Girl 默认文章支持常见的 HTML 标签，标题、图片、引用和分割线都可以直接使用。</p><h3>一级标题示例</h3><p>把第一次见面的那天写在这里。那天的风、走过的路、说过的话，过很久再回来看，还是会笑。</p><h4>二级标题示例</h4><p>也可以插入照片。照片会自动适应卡片宽度，并带一点圆角和阴影。</p><blockquote>愿得一人心，白首不相离。</blockquote><p>段落之间留一点空白，读起来会更舒服。记录不需要很长，一句话也可以。</p><hr><p>文章到底结束。</p>"
+    },
+    {
+      "id": "first-meeting",
+      "title": "第一次见面，天气刚好",
+      "author": "Li",
+      "date": "2022-06-05",
+      "summary": "我们第一次见面的那天，没有电影里的暴雨，也没有迟到。",
+      "content": "<p>那天没有电影里的暴雨，也没有谁迟到。你穿了一件很普通的白衬衫，站在路口低头看手机。</p><p>我走过去的时候，你抬头笑了一下。后来很多次想起这个画面，都觉得那天的天气刚刚好。</p><blockquote>故事的开头，往往比想象中安静。</blockquote>"
+    },
+    {
+      "id": "first-trip",
+      "title": "第一次一起出远门",
+      "author": "Ki",
+      "date": "2022-10-03",
+      "summary": "行李箱里塞了两件外套，最后只穿了一件。",
+      "content": "<p>第一次一起坐很久的车，去一个不熟悉的城市。你负责找路，我负责拎箱子，结果两个人在同一个路口绕了三圈。</p><p>晚上回到住的地方，脚都走酸了，还是想把那条街再走一遍。</p><h4>记住的都是小事</h4><p>比如你把最后一口奶茶留给我，比如下雨时你把伞往我这边偏了一点。</p>"
+    },
+    {
+      "id": "ordinary-day",
+      "title": "普通的一天也值得记下来",
+      "author": "Li",
+      "date": "2023-03-18",
+      "summary": "没有纪念日，没有礼物，只是一起吃了一顿很慢的晚饭。",
+      "content": "<p>没有纪念日，也没有礼物。下班后一起去买菜，回家做了一个很普通的番茄炒蛋。</p><p>吃饭的时候聊了很多不重要的事。后来发现，所谓生活，大概就是这些不重要的事堆起来的。</p><hr><p>今天也值得被记住。</p>"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/lg/photos/photo-1.jpg",
+      "title": "傍晚的风和慢慢亮起来的路灯",
+      "date": "2025-09-02"
+    },
+    {
+      "src": "/lg/photos/photo-2.jpg",
+      "title": "下班回来的路上看到晚霞了",
+      "date": "2024-11-07"
+    },
+    {
+      "src": "/lg/photos/photo-3.jpg",
+      "title": "今天也有好好吃饭",
+      "date": "2024-11-07"
+    },
+    {
+      "src": "/lg/photos/photo-4.jpg",
+      "title": "路边遇到的一只小猫",
+      "date": "2024-10-21"
+    },
+    {
+      "src": "/lg/photos/photo-5.jpg",
+      "title": "周末去了一趟海边",
+      "date": "2024-08-16"
+    },
+    {
+      "src": "/lg/photos/photo-6.jpg",
+      "title": "第一次一起做蛋糕",
+      "date": "2024-05-20"
+    },
+    {
+      "src": "/lg/photos/photo-7.jpg",
+      "title": "春天的花和春天的你",
+      "date": "2024-03-30"
+    },
+    {
+      "src": "/lg/photos/photo-8.jpg",
+      "title": "雨停之后的天台",
+      "date": "2023-07-09"
+    },
+    {
+      "src": "/lg/photos/photo-9.jpg",
+      "title": "冬天的第一杯热咖啡",
+      "date": "2022-12-24"
+    }
+  ],
+  "messages": [
+    {
+      "id": 22705,
+      "name": "小满",
+      "qq": "10001",
+      "city": "广东",
+      "time": "2026-12-12 12:00:00",
+      "text": "要一直一直幸福下去呀。",
+      "avatar": "/lg/msg-1.jpg"
+    },
+    {
+      "id": 22700,
+      "name": "阿柚",
+      "qq": "10002",
+      "city": "浙江",
+      "time": "2026-12-09 11:42:00",
+      "text": "从朋友那里点进来的，这个小站好温柔。",
+      "avatar": "/lg/msg-2.jpg"
+    },
+    {
+      "id": 22698,
+      "name": "北岛",
+      "qq": "10003",
+      "city": "北京",
+      "time": "2026-11-21 23:05:00",
+      "text": "祝你们有很多很多个明天。",
+      "avatar": "/lg/msg-3.jpg"
+    },
+    {
+      "id": 22691,
+      "name": "橙子",
+      "qq": "10004",
+      "city": "四川",
+      "time": "2026-10-12 09:18:00",
+      "text": "已经收藏了，以后也想做一个这样的网站。",
+      "avatar": "/lg/msg-4.jpg"
+    },
+    {
+      "id": 22683,
+      "name": "Ki",
+      "qq": "10005",
+      "city": "广东",
+      "time": "2026-08-12 18:33:00",
+      "text": "谢谢每一个来留言的人。",
+      "avatar": "/lg/msg-5.jpg"
+    },
+    {
+      "id": 22679,
+      "name": "Li",
+      "qq": "10006",
+      "city": "广东",
+      "time": "2025-12-12 18:30:00",
+      "text": "欢迎来到我们的小站。",
+      "avatar": "/lg/msg-6.jpg"
+    }
+  ],
+  "list": [
+    {
+      "text": "一起期待未来甜蜜小生活💑",
+      "done": false
+    },
+    {
+      "text": "一起为我们的小家添置东西🏠",
+      "done": false
+    },
+    {
+      "text": "一起挑选婚纱👗",
+      "done": false
+    },
+    {
+      "text": "一起挑选戒指💍",
+      "done": false
+    },
+    {
+      "text": "一起去见父母👨‍👩‍👧‍👦",
+      "done": false
+    },
+    {
+      "text": "一起入住一次五星级酒店，看夜景🏨",
+      "done": false
+    },
+    {
+      "text": "一起去许愿池许个愿🙏",
+      "done": false
+    },
+    {
+      "text": "一起玩一次真心话大冒险🎭",
+      "done": false
+    },
+    {
+      "text": "一起去听一次相声😂",
+      "done": false
+    },
+    {
+      "text": "一起去一次酒吧🍹",
+      "done": false
+    },
+    {
+      "text": "一起听一次演唱会🎤",
+      "done": false
+    },
+    {
+      "text": "一起拍照洗照片贴房间🖼",
+      "done": false
+    },
+    {
+      "text": "一起骑行车🚴",
+      "done": true
+    },
+    {
+      "text": "一起去一次动物园🐼",
+      "done": true
+    },
+    {
+      "text": "一起敷面膜🧖",
+      "done": false
+    },
+    {
+      "text": "一起去看樱花🌸",
+      "done": false
+    },
+    {
+      "text": "一起存钱💰",
+      "done": false
+    },
+    {
+      "text": "为对方做便当🍱",
+      "done": false
+    },
+    {
+      "text": "当陌生人一天，不许交流🤫",
+      "done": false
+    },
+    {
+      "text": "接对方下班一次🚗",
+      "done": false
+    },
+    {
+      "text": "一起吐槽一次对方的缺点😆",
+      "done": false
+    },
+    {
+      "text": "一起放一次风筝🪁",
+      "done": false
+    },
+    {
+      "text": "一起为对方按摩一次💆",
+      "done": false
+    },
+    {
+      "text": "一起去跳一次广场舞🕺",
+      "done": false
+    },
+    {
+      "text": "一起去挑选一束花💐",
+      "done": false
+    },
+    {
+      "text": "一起在午夜看一次恐怖片🎃",
+      "done": false
+    },
+    {
+      "text": "一起为布置小家出主意🏠",
+      "done": false
+    },
+    {
+      "text": "一起坐一次巴士，在没去过的地方下车🚌",
+      "done": false
+    },
+    {
+      "text": "偷偷为对方买喜欢又舍不得的东西🎁",
+      "done": false
+    },
+    {
+      "text": "一起睡个懒觉，赖个床🛏",
+      "done": false
+    },
+    {
+      "text": "一起在沙发上躺着🛋",
+      "done": false
+    },
+    {
+      "text": "一起去我们上过的小学，中学，大学🏫",
+      "done": false
+    },
+    {
+      "text": "给对方准备礼物🎁",
+      "done": false
+    },
+    {
+      "text": "一起DIY手工🎨",
+      "done": false
+    },
+    {
+      "text": "一起露营，住一次帐篷🏕",
+      "done": false
+    },
+    {
+      "text": "一起坐一次船⛵",
+      "done": false
+    },
+    {
+      "text": "一起听音乐，听同一首歌🎵",
+      "done": false
+    },
+    {
+      "text": "一起跳舞💃",
+      "done": false
+    },
+    {
+      "text": "一起和朋友们去吃饭🍽",
+      "done": false
+    },
+    {
+      "text": "一起看雪，堆雪人⛄",
+      "done": false
+    },
+    {
+      "text": "一起庆祝恋爱纪念日💖",
+      "done": false
+    },
+    {
+      "text": "一起吃火锅🍲",
+      "done": false
+    },
+    {
+      "text": "一起看烟花🎆",
+      "done": false
+    },
+    {
+      "text": "一起修理电器🔧",
+      "done": false
+    },
+    {
+      "text": "一起打扑克牌🃏",
+      "done": false
+    },
+    {
+      "text": "一起喝醉一次🍻",
+      "done": false
+    },
+    {
+      "text": "一起去一次海底世界🐠",
+      "done": false
+    },
+    {
+      "text": "一起用情侣手机壳📱",
+      "done": false
+    },
+    {
+      "text": "一起种花草🌱",
+      "done": false
+    },
+    {
+      "text": "一起坐一次飞机✈️",
+      "done": false
+    },
+    {
+      "text": "一起上下班，坐地铁🚇",
+      "done": false
+    },
+    {
+      "text": "一起看日出看日落🌅",
+      "done": false
+    },
+    {
+      "text": "一起做一次蛋糕甜点🍰",
+      "done": false
+    },
+    {
+      "text": "一起在下雨天追剧📺",
+      "done": false
+    },
+    {
+      "text": "一起看书，分享自己喜欢的书籍📖",
+      "done": false
+    },
+    {
+      "text": "一起坐一次热气球🎈",
+      "done": false
+    },
+    {
+      "text": "一起逛超市买好吃的🛒",
+      "done": false
+    },
+    {
+      "text": "互穿对方的衣服，拍照留念📸",
+      "done": false
+    },
+    {
+      "text": "一起去看一次海，去沙滩🏖",
+      "done": false
+    },
+    {
+      "text": "一起为对方刷牙，然后亲亲😘",
+      "done": false
+    },
+    {
+      "text": "一起拍视频记录生活📹",
+      "done": false
+    },
+    {
+      "text": "一起坐一次摩天轮🎡",
+      "done": false
+    },
+    {
+      "text": "一起去爬山⛰",
+      "done": false
+    },
+    {
+      "text": "一起去旅游✈️",
+      "done": false
+    },
+    {
+      "text": "一起熬夜通宵跨年🎇",
+      "done": false
+    },
+    {
+      "text": "一起去吃一次全家桶🍗",
+      "done": false
+    },
+    {
+      "text": "一起去做次陶艺🏺",
+      "done": false
+    },
+    {
+      "text": "一起为对方抹指甲油💅",
+      "done": false
+    },
+    {
+      "text": "一起给对方化妆💅",
+      "done": false
+    },
+    {
+      "text": "一起研究口红色号💄",
+      "done": false
+    },
+    {
+      "text": "一起养一只宠物🐶",
+      "done": false
+    },
+    {
+      "text": "一起去蹦极🪂",
+      "done": false
+    },
+    {
+      "text": "一起去一次鬼屋👻",
+      "done": false
+    },
+    {
+      "text": "一起给对方写信，然后读给对方听💌",
+      "done": false
+    },
+    {
+      "text": "一起打扫卫生🧹",
+      "done": false
+    },
+    {
+      "text": "一起过生日🎂",
+      "done": false
+    },
+    {
+      "text": "一起过次烛光晚餐🍷",
+      "done": false
+    },
+    {
+      "text": "一起在厨房做次饭🍳",
+      "done": false
+    },
+    {
+      "text": "一起唱次歌并且录下来🎤",
+      "done": false
+    },
+    {
+      "text": "一起去游泳🏊",
+      "done": false
+    },
+    {
+      "text": "一起去一趟迪士尼游乐园🎡",
+      "done": false
+    },
+    {
+      "text": "一起穿情侣装逛街🧡",
+      "done": false
+    },
+    {
+      "text": "一起去电影院看一场电影🎬",
+      "done": true
+    }
+  ],
+  "gifts": [
+    {
+      "name": "第一束花",
+      "description": "第一次约会时你递过来的花，抱了一路。",
+      "date": "2022-06-05",
+      "image": "/lg/photos/gift-1.jpg"
+    },
+    {
+      "name": "一条项链",
+      "description": "不贵，但你说挑了很久。",
+      "date": "2022-12-24",
+      "image": "/lg/photos/gift-2.jpg"
+    },
+    {
+      "name": "生日蛋糕",
+      "description": "奶油抹歪了，但蜡烛点得很认真。",
+      "date": "2023-10-18",
+      "image": "/lg/photos/gift-3.jpg"
+    },
+    {
+      "name": "一台相机",
+      "description": "后来很多照片，都是它拍的。",
+      "date": "2023-02-14",
+      "image": "/lg/photos/gift-4.jpg"
+    },
+    {
+      "name": "一封手写信",
+      "description": "写了三页，最后一句是“慢慢来”。",
+      "date": "2024-01-01",
+      "image": "/lg/photos/gift-5.jpg"
+    },
+    {
+      "name": "一枚戒指",
+      "description": "不是最贵的，但是认真挑了很久的。",
+      "date": "2024-05-20",
+      "image": "/lg/photos/gift-6.jpg"
+    }
+  ],
+  "about": {
+    "title": "Ki_About",
+    "background": "/lg/about-bg-top.webp",
+    "intro": [
+      "Hi, 欢迎你的来访",
+      "愿得一人心 白首不相离",
+      "记录日常生活 留住感动"
+    ],
+    "choiceYes": "然后呢？",
+    "choiceNo": "告辞",
+    "afterYes": [
+      "我们是在一个很普通的下午认识的。",
+      "没有电影里的慢镜头，也没有谁先设计好台词。",
+      "只记得那天的风很轻，你说的话不多。",
+      "后来一起走了很多路，吃过很多顿饭。",
+      "再后来，就有了这个小站。",
+      "想把这些普通的日子，认真放在一个地方。"
+    ],
+    "afterYesMore": [
+      "这里会记录照片、故事和一些没什么用的小事。",
+      "也会记录我们吵过的架、和好之后吃的那顿饭。",
+      "日子很长，慢慢写。",
+      "如果你看到这里，说明你也是我们故事的一部分。"
+    ],
+    "afterYesEnd": [
+      "谢谢你愿意听我们说完。",
+      "故事还没有结束。",
+      "下次再来坐坐。",
+      "本次会话结束..."
+    ],
+    "goodbye": "告辞"
+  }
+}
