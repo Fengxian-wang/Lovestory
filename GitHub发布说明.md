@@ -62,6 +62,9 @@ cd C:\Users\Administrator\Desktop\LoveStory
 # 0. 全链路自测
 py -3 tools\selftest.py
 
+# 0.1 多照片批量验收
+py -3 tools\batch_test.py
+
 # 1. 本地构建
 npm run build
 
