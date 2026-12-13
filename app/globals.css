@@ -1887,3 +1887,478 @@ textarea {
     max-width: none;
   }
 }
+
+/* ---------------- photo wall ---------------- */
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: #b18d72;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.home-intro {
+  width: min(720px, calc(100% - 2rem));
+  margin: 2.6rem auto 0.6rem;
+  text-align: center;
+}
+
+.home-intro h2 {
+  margin: 0;
+  color: #403a36;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.home-intro > p:last-child {
+  margin: 1rem auto 0;
+  color: #8d8781;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 2.4rem auto 1.5rem;
+}
+
+.album-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid rgba(208, 206, 206, 0.42);
+  border-radius: 1.45rem;
+  box-shadow: 0 8px 22px rgba(120, 110, 100, 0.1);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(177, 141, 114, 0.35);
+  box-shadow: 0 16px 38px rgba(120, 100, 82, 0.18);
+}
+
+.album-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #efeae4;
+}
+
+.album-cover::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgba(24, 20, 17, 0.02) 35%,
+    rgba(24, 20, 17, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.album-card:hover .album-cover img {
+  transform: scale(1.055);
+}
+
+.album-count {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 1;
+  padding: 0.35rem 0.7rem;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  background: rgba(35, 30, 25, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.album-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1.25rem 1.35rem 1.3rem;
+}
+
+.album-copy h3 {
+  margin: 0;
+  color: #3f3934;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.album-copy p {
+  margin: 0.45rem 0 0;
+  overflow: hidden;
+  color: #938b84;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-arrow {
+  flex: none;
+  color: #b18d72;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.album-card:hover .album-arrow {
+  transform: translateX(4px);
+}
+
+.home-note {
+  width: min(720px, calc(100% - 2rem));
+  margin: 0.4rem auto 5rem;
+  color: #b0a8a0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* album detail */
+.album-head {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto 2.6rem;
+  padding-top: 6.2rem;
+  text-align: center;
+}
+
+.album-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #9b9188;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.album-back:hover {
+  color: #6f6258;
+}
+
+.album-head h2 {
+  margin: 0;
+  color: #3f3934;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.album-subtitle {
+  margin: 0.9rem 0 0;
+  color: #948b83;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.album-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.7rem;
+  color: #b0a69d;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.album-rule::before,
+.album-rule::after {
+  width: 2.5rem;
+  height: 1px;
+  content: "";
+  background: #ddd4cb;
+}
+
+.photo-group {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.photo-group + .photo-group {
+  margin-top: 2.8rem;
+}
+
+.photo-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 0.2rem 0.9rem;
+  border-bottom: 1px solid #e7dfd7;
+}
+
+.photo-group-head span {
+  color: #5c5148;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
+
+.photo-group-head i {
+  color: #b0a69d;
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.photo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+  margin: 0 auto 4.5rem;
+}
+
+.photo-group .photo-wall {
+  margin-top: 1.15rem;
+}
+
+.photo-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #eee9e3;
+  border: 0;
+  border-radius: 1.15rem;
+  box-shadow: 0 7px 20px rgba(110, 98, 86, 0.12);
+  opacity: 0;
+  animation: photoIn 0.55s ease forwards;
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.photo-tile:hover img {
+  transform: scale(1.045);
+}
+
+.photo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 23, 19, 0) 45%,
+    rgba(28, 23, 19, 0.58) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-caption,
+.photo-date {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  left: 1rem;
+  color: #fff;
+  text-align: left;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.photo-caption {
+  bottom: 2.35rem;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  transform: translateY(5px);
+}
+
+.photo-date {
+  bottom: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  transform: translateY(5px);
+}
+
+.photo-tile:hover .photo-shade,
+.photo-tile:hover .photo-caption,
+.photo-tile:hover .photo-date,
+.photo-tile:focus-visible .photo-shade,
+.photo-tile:focus-visible .photo-caption,
+.photo-tile:focus-visible .photo-date {
+  opacity: 1;
+}
+
+.photo-tile:hover .photo-caption,
+.photo-tile:hover .photo-date,
+.photo-tile:focus-visible .photo-caption,
+.photo-tile:focus-visible .photo-date {
+  transform: none;
+}
+
+.photo-wall-empty {
+  width: min(720px, calc(100% - 2rem));
+  margin: 2rem auto 5rem;
+  padding: 4rem 1rem;
+  color: #a49a91;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed #ddd3c8;
+  border-radius: 1.3rem;
+}
+
+.photo-lightbox {
+  cursor: zoom-out;
+}
+
+.photo-lightbox .lg-lightbox-close {
+  z-index: 2;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.photo-lightbox .lg-lightbox-caption span {
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+body.is-lightbox-open {
+  overflow: hidden;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .album-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    margin-top: 1.7rem;
+  }
+
+  .album-copy {
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .album-copy h3 {
+    font-size: 1.3rem;
+  }
+
+  .home-intro {
+    margin-top: 2rem;
+  }
+
+  .photo-wall {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .photo-tile {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-shade {
+    opacity: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(28, 23, 19, 0) 55%,
+      rgba(28, 23, 19, 0.55) 100%
+    );
+  }
+
+  .photo-caption {
+    bottom: 2.2rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .photo-date {
+    opacity: 1;
+    transform: none;
+  }
+
+  .album-head {
+    margin-bottom: 1.8rem;
+    padding-top: 5.4rem;
+  }
+
+  .album-head h2 {
+    font-size: 2rem;
+  }
+
+  .album-back {
+    margin-bottom: 1.4rem;
+  }
+
+  .photo-lightbox {
+    padding: 1rem;
+  }
+
+  .photo-lightbox .lg-lightbox-caption {
+    right: 1rem;
+    bottom: 2.6rem;
+    left: 1rem;
+  }
+
+  .lg-sidebar {
+    display: none;
+  }
+}

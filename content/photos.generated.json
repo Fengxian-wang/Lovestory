@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-12-13T12:10:52",
+  "albums": [
+    {
+      "key": "all",
+      "name": "拾光而行",
+      "subtitle": "所有照片，按时间收好",
+      "kind": "virtual",
+      "count": 13,
+      "cover": "/photos/P000004.jpg"
+    },
+    {
+      "key": "liangchen",
+      "name": "良辰吉日",
+      "subtitle": "那天，所有光都落在你身上",
+      "kind": "folder",
+      "folder": "02_良辰吉日",
+      "count": 4,
+      "cover": "/photos/P000001.jpg"
+    },
+    {
+      "key": "travel",
+      "name": "走走停停",
+      "subtitle": "去过的远方，都算回家",
+      "kind": "folder",
+      "folder": "03_走走停停",
+      "count": 4,
+      "cover": "/photos/P000013.jpg"
+    },
+    {
+      "key": "daily",
+      "name": "柴米油盐",
+      "subtitle": "平常日子，也值得被记住",
+      "kind": "folder",
+      "folder": "04_柴米油盐",
+      "count": 3,
+      "cover": "/photos/P000010.jpg"
+    },
+    {
+      "key": "timeline",
+      "name": "岁岁年年",
+      "subtitle": "一年一年，慢慢走过",
+      "kind": "virtual",
+      "count": 13,
+      "cover": "/photos/P000002.jpg"
+    },
+    {
+      "key": "home",
+      "name": "此心安处",
+      "subtitle": "有你在的地方，就是家",
+      "kind": "folder",
+      "folder": "06_此心安处",
+      "count": 2,
+      "cover": "/photos/P000012.jpg"
+    }
+  ],
+  "photos": [
+    {
+      "id": "P000004",
+      "src": "/photos/P000004.jpg",
+      "thumb": "/photos/thumbs/P000004.jpg",
+      "albumKey": "liangchen",
+      "album": "良辰吉日",
+      "date": "2026-11-12",
+      "caption": "",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000005",
+      "src": "/photos/P000005.jpg",
+      "thumb": "/photos/thumbs/P000005.jpg",
+      "albumKey": "travel",
+      "album": "走走停停",
+      "date": "2026-11-12",
+      "caption": "说好一起去看很远的地方。",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000006",
+      "src": "/photos/P000006.jpg",
+      "thumb": "/photos/thumbs/P000006.jpg",
+      "albumKey": "travel",
+      "album": "走走停停",
+      "date": "2026-11-12",
+      "caption": "",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000007",
+      "src": "/photos/P000007.jpg",
+      "thumb": "/photos/thumbs/P000007.jpg",
+      "albumKey": "travel",
+      "album": "走走停停",
+      "date": "2026-11-12",
+      "caption": "",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000011",
+      "src": "/photos/P000011.jpg",
+      "thumb": "/photos/thumbs/P000011.jpg",
+      "albumKey": "home",
+      "album": "此心安处",
+      "date": "2026-11-12",
+      "caption": "",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000013",
+      "src": "/photos/P000013.jpg",
+      "thumb": "/photos/thumbs/P000013.jpg",
+      "albumKey": "travel",
+      "album": "走走停停",
+      "date": "2026-11-12",
+      "caption": "",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000002",
+      "src": "/photos/P000002.jpg",
+      "thumb": "/photos/thumbs/P000002.jpg",
+      "albumKey": "liangchen",
+      "album": "良辰吉日",
+      "date": "2026-11-19",
+      "caption": "那天风很大，你说话的时候，大家都在笑。",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000003",
+      "src": "/photos/P000003.jpg",
+      "thumb": "/photos/thumbs/P000003.jpg",
+      "albumKey": "liangchen",
+      "album": "良辰吉日",
+      "date": "2026-11-19",
+      "caption": "雪山脚下，终于等到这一天。",
+      "width": 3944,
+      "height": 7008
+    },
+    {
+      "id": "P000012",
+      "src": "/photos/P000012.jpg",
+      "thumb": "/photos/thumbs/P000012.jpg",
+      "albumKey": "home",
+      "album": "此心安处",
+      "date": "2026-11-19",
+      "caption": "你紧张得一直整理领结。",
+      "width": 7008,
+      "height": 3944
+    },
+    {
+      "id": "P000001",
+      "src": "/photos/P000001.jpg",
+      "thumb": "/photos/thumbs/P000001.jpg",
+      "albumKey": "liangchen",
+      "album": "良辰吉日",
+      "date": "2026-12-05",
+      "caption": "灯光亮起来的时候，像一场很长的梦。",
+      "width": 2656,
+      "height": 3984
+    },
+    {
+      "id": "P000008",
+      "src": "/photos/P000008.jpg",
+      "thumb": "/photos/thumbs/P000008.jpg",
+      "albumKey": "daily",
+      "album": "柴米油盐",
+      "date": "2026-12-05",
+      "caption": "",
+      "width": 2566,
+      "height": 3850
+    },
+    {
+      "id": "P000009",
+      "src": "/photos/P000009.jpg",
+      "thumb": "/photos/thumbs/P000009.jpg",
+      "albumKey": "daily",
+      "album": "柴米油盐",
+      "date": "2026-12-05",
+      "caption": "忙乱里，还是有人记得给我们拍照。",
+      "width": 3811,
+      "height": 2541
+    },
+    {
+      "id": "P000010",
+      "src": "/photos/P000010.jpg",
+      "thumb": "/photos/thumbs/P000010.jpg",
+      "albumKey": "daily",
+      "album": "柴米油盐",
+      "date": "2026-12-05",
+      "caption": "",
+      "width": 2656,
+      "height": 3984
+    }
+  ]
+}

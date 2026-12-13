@@ -1,4 +1,5 @@
 import content from "@/content/likegirl.json";
+import { asset } from "@/lib/asset";
 
 export default function SiteHero() {
   const { site } = content;
@@ -7,19 +8,27 @@ export default function SiteHero() {
     <section className="bg-wrap">
       <div
         className="bg-img"
-        style={{ backgroundImage: `url("${site.heroImage}")` }}
+        style={{ backgroundImage: `url("${asset(site.heroImage)}")` }}
       >
         <div className="central central-800">
           <div className="middle">
             <div className="img-male">
-              <img src={site.boyAvatar} alt={site.boyName} draggable={false} />
+              <img
+                src={asset(site.boyAvatar)}
+                alt={site.boyName}
+                draggable={false}
+              />
               <span>{site.boyName}</span>
             </div>
             <div className="love-icon">
-              <img src="/lg/like.svg" alt="love" draggable={false} />
+              <img src={asset("/lg/like.svg")} alt="love" draggable={false} />
             </div>
             <div className="img-female">
-              <img src={site.girlAvatar} alt={site.girlName} draggable={false} />
+              <img
+                src={asset(site.girlAvatar)}
+                alt={site.girlName}
+                draggable={false}
+              />
               <span>{site.girlName}</span>
             </div>
           </div>

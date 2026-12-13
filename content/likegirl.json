@@ -1,18 +1,18 @@
 {
   "site": {
-    "title": "Like_Girl",
-    "version": "v5.2.1",
-    "logoPrefix": "Like_",
-    "logoHighlight": "Girl",
-    "tagline": "爱晨雾漫过青瓦，爱暮色染透篱笆，更爱与君并肩立，看遍这人间烟火里的朝暮与年华。",
-    "boyName": "Ki",
-    "girlName": "Li",
+    "title": "LoveStory",
+    "version": "纪念版",
+    "logoPrefix": "Love",
+    "logoHighlight": "Story",
+    "tagline": "把走过的路，慢慢收进一本相册。",
+    "boyName": "王奉献",
+    "girlName": "王玉欣",
     "boyAvatar": "/lg/avatar-boy.png",
     "girlAvatar": "/lg/avatar-girl.png",
     "startDate": "2022-06-05T00:00:00+08:00",
     "heroImage": "/lg/bg-cover.png",
-    "icp": "粤ICP备2021037776号",
-    "copyright": "Copyright © 2022 - 2025 Like_Girl All Rights Reserved."
+    "icp": "",
+    "copyright": "Copyright © 2022 - 2026 LoveStory. 只记录我们自己的日子。"
   },
   "cards": [
     {
