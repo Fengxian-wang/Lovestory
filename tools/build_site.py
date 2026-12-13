@@ -152,6 +152,89 @@ def detect_folder(path: Path) -> str:
         return "_待分类"
 
 
+def is_inside(path: Path, base: Path) -> bool:
+    try:
+        path.resolve().relative_to(base.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def display_name(folder: str) -> str:
+    return re.sub(r"^\d+_", "", folder)
+
+
+def is_virtual_folder(folder: str) -> bool:
+    return display_name(folder) in {"拾光而行", "岁岁年年"}
+
+
+def active_status(photo: dict) -> str:
+    return "published" if (photo.get("caption") or "").strip() else "numbered"
+
+
+def unique_target(directory: Path, filename: str) -> Path:
+    target = directory / filename
+    if not target.exists():
+        return target
+    stamp = datetime.now().strftime("%H%M%S")
+    return directory / f"{target.stem}-{stamp}{target.suffix}"
+
+
+def canonical_target(source: Path, photo_id: str, folder: str) -> Path:
+    directory = LIBRARY / folder
+    directory.mkdir(parents=True, exist_ok=True)
+    target = directory / f"{photo_id}{source.suffix.lower()}"
+    if target.resolve() == source.resolve():
+        return source
+    if target.exists():
+        target = unique_target(
+            directory,
+            f"{photo_id}-{datetime.now():%H%M%S}{source.suffix.lower()}",
+        )
+    return target
+
+
+def move_file(source: Path, target: Path) -> Path:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if source.resolve() == target.resolve():
+        return source
+    if target.exists():
+        target = unique_target(target.parent, target.name)
+    shutil.move(str(source), str(target))
+    return target
+
+
+def move_to_bucket(
+    source: Path,
+    bucket: Path,
+    prefix: str = "",
+    original_name: str = "",
+) -> Path:
+    bucket.mkdir(parents=True, exist_ok=True)
+    name = f"{prefix}__{original_name or source.name}" if prefix else (original_name or source.name)
+    target = bucket / name
+    if target.exists():
+        target = unique_target(
+            bucket,
+            f"{source.stem}-{datetime.now():%H%M%S}{source.suffix}",
+        )
+    shutil.move(str(source), str(target))
+    return target
+
+
+def ensure_derivatives(
+    source: Path,
+    photo_id: str,
+    width: int = 0,
+    height: int = 0,
+) -> tuple[int, int]:
+    large = PUBLIC_PHOTOS / f"{photo_id}.jpg"
+    thumb = THUMBS / f"{photo_id}.jpg"
+    if large.exists() and thumb.exists() and width and height:
+        return width, height
+    return make_derivatives(source, photo_id)
+
+
 def iter_candidates() -> list[Path]:
     found: list[Path] = []
     for base in (INBOX, LIBRARY):
@@ -186,65 +269,146 @@ def main() -> int:
     for folder in (INBOX, LIBRARY, DUPLICATES, UNSUPPORTED, CORRUPT, PUBLIC_PHOTOS, THUMBS):
         folder.mkdir(parents=True, exist_ok=True)
 
+    preferred = ["02_良辰吉日", "03_走走停停", "04_柴米油盐", "06_此心安处"]
+    for folder in preferred:
+        (LIBRARY / folder).mkdir(parents=True, exist_ok=True)
+
     catalog = load_catalog()
     photos: list[dict] = catalog.setdefault("photos", [])
-    next_id = int(catalog.get("nextId", 1))
 
-    by_hash = {p["sha256"]: p for p in photos if p.get("sha256")}
-    by_path = {p.get("path"): p for p in photos if p.get("path")}
+    max_id = 0
+    for photo in photos:
+        match = re.fullmatch(r"P(\d{6})", str(photo.get("id", "")))
+        if match:
+            max_id = max(max_id, int(match.group(1)))
+    next_id = max(int(catalog.get("nextId", 1)), max_id + 1)
+
+    by_hash: dict[str, dict] = {}
+    for photo in photos:
+        digest = photo.get("sha256")
+        if digest and digest not in by_hash:
+            by_hash[digest] = photo
+    by_path: dict[str, dict] = {}
+    for photo in photos:
+        rel = photo.get("path")
+        if rel:
+            by_path[str((ROOT / rel).resolve())] = photo
 
     added = 0
     duplicates = 0
     skipped = 0
     unsupported = 0
+    restored = 0
+    corrupt = 0
 
     for source in iter_candidates():
         suffix = source.suffix.lower()
         if suffix not in SUPPORTED:
-            target = UNSUPPORTED / source.name
-            if target.exists():
-                target = UNSUPPORTED / f"{source.stem}-{datetime.now():%H%M%S}{source.suffix}"
-            shutil.move(str(source), str(target))
+            target = move_to_bucket(source, UNSUPPORTED)
             print(f"[unsupported] {source} -> {target}")
             unsupported += 1
             continue
 
         digest = sha256_file(source)
+        source_abs = source.resolve()
 
-        # 同一张图已经存在：只把重复件挪走，不新建编号。
-        if digest in by_hash:
-            existing = by_hash[digest]
-            existing_path = existing.get("path", "")
-            if existing_path and (ROOT / existing_path).resolve() == source.resolve():
+        # 同一个路径被换成了另一张图：旧记录标记 missing，新图重新编号。
+        same_path = by_path.get(str(source_abs))
+        if same_path and same_path.get("sha256") and same_path["sha256"] != digest:
+            old_sha = same_path["sha256"]
+            same_path["status"] = "missing"
+            if by_hash.get(old_sha) is same_path:
+                by_hash.pop(old_sha, None)
+            by_path.pop(str(source_abs), None)
+            print(f"[replaced] {same_path['id']} 原文件已不在，按新照片处理")
+            same_path = None
+
+        existing = by_hash.get(digest)
+
+        if existing:
+            old_rel = existing.get("path", "")
+            old_abs = (ROOT / old_rel).resolve() if old_rel else None
+
+            # 还在原位置：只可能在补派生图，或从 missing 恢复。
+            if old_abs and old_abs == source_abs:
+                if existing.get("status") == "missing":
+                    existing["status"] = active_status(existing)
+                    print(f"[restored] {existing['id']} 回到原位置")
+                    restored += 1
+                width, height = ensure_derivatives(
+                    source,
+                    existing["id"],
+                    int(existing.get("width", 0)),
+                    int(existing.get("height", 0)),
+                )
+                existing["width"] = width
+                existing["height"] = height
                 skipped += 1
                 continue
-            target = DUPLICATES / f"{existing['id']}__{source.name}"
-            if target.exists():
-                target = DUPLICATES / f"{existing['id']}__{datetime.now():%H%M%S}__{source.name}"
-            shutil.move(str(source), str(target))
+
+            # 原位置不在了：这是移动、改名，或删掉后重新放回。
+            if old_abs is None or not old_abs.exists():
+                if is_inside(source, INBOX):
+                    folder = detect_folder(source)
+                    if folder == "_待分类":
+                        folder = existing.get("folder") or folder
+                else:
+                    folder = detect_folder(source)
+                    if folder == "_待分类":
+                        folder = existing.get("folder") or folder
+
+                meta = album_meta(folder)
+                target = move_file(
+                    source,
+                    canonical_target(source, existing["id"], folder),
+                )
+                if old_abs:
+                    by_path.pop(str(old_abs), None)
+                existing["path"] = target.relative_to(ROOT).as_posix()
+                existing["folder"] = folder
+                existing["albumKey"] = meta["key"]
+                existing["album"] = meta["name"]
+                existing["date"] = image_date(target)
+                width, height = ensure_derivatives(
+                    target,
+                    existing["id"],
+                    int(existing.get("width", 0)),
+                    int(existing.get("height", 0)),
+                )
+                existing["width"] = width
+                existing["height"] = height
+                existing["status"] = active_status(existing)
+                by_path[str(target.resolve())] = existing
+                print(
+                    f"[moved] {existing['id']} {old_rel} -> "
+                    f"{existing['path']} ({existing['album']})"
+                )
+                restored += 1
+                continue
+
+            # 原文件还在，另一处又出现同哈希：这是复制件。
+            target = move_to_bucket(source, DUPLICATES, existing["id"])
             print(f"[duplicate] {source.name} -> {target.name} (same as {existing['id']})")
             duplicates += 1
             continue
 
+        # 全新照片：分配编号，移动进照片库。
         photo_id = f"P{next_id:06d}"
         next_id += 1
         folder = detect_folder(source)
         meta = album_meta(folder)
-        target_dir = LIBRARY / folder
-        target_dir.mkdir(parents=True, exist_ok=True)
-        target = target_dir / f"{photo_id}{suffix}"
-        if target.exists():
-            target = target_dir / f"{photo_id}-{datetime.now():%H%M%S}{suffix}"
-        shutil.move(str(source), str(target))
+        target = move_file(
+            source,
+            canonical_target(source, photo_id, folder),
+        )
 
         try:
             width, height = make_derivatives(target, photo_id)
         except Exception as exc:
-            # 打不开的图片移到 _Corrupt，不写进台账。
-            corrupt = CORRUPT / target.name
-            shutil.move(str(target), str(corrupt))
-            print(f"[corrupt] {target.name}: {exc}")
-            unsupported += 1
+            # 打不开的图片移到 _Corrupt，保留原文件名，不写进台账。
+            target = move_to_bucket(target, CORRUPT, photo_id, source.name)
+            print(f"[corrupt] {photo_id}: {exc} -> {target}")
+            corrupt += 1
             continue
 
         rel = target.relative_to(ROOT).as_posix()
@@ -266,42 +430,48 @@ def main() -> int:
         }
         photos.append(entry)
         by_hash[digest] = entry
-        by_path[rel] = entry
+        by_path[str(target.resolve())] = entry
         added += 1
         print(f"[added] {photo_id} {source.name} -> {rel}")
 
-    # 如果照片被手工移动/改名，按哈希把台账路径追回来。
-    current_paths = {p.resolve() for p in iter_candidates()}
+    # 按磁盘现状收口：文件不在了标 missing，回来了恢复。
+    current_paths = {path.resolve() for path in iter_candidates()}
     for entry in photos:
-        old_path = entry.get("path")
-        if not old_path:
+        old_rel = entry.get("path")
+        if not old_rel:
             continue
-        old_abs = (ROOT / old_path).resolve()
+        old_abs = (ROOT / old_rel).resolve()
         if old_abs in current_paths:
-            continue
-        if entry.get("status") != "missing":
+            if entry.get("status") == "missing":
+                entry["status"] = active_status(entry)
+                print(f"[restored] {entry['id']} 文件回到台账路径")
+                restored += 1
+        elif entry.get("status") != "missing":
             entry["status"] = "missing"
-            print(f"[missing] {entry['id']} {old_path}")
+            print(f"[missing] {entry['id']} {old_rel}")
 
     catalog["version"] = 1
     catalog["nextId"] = next_id
     catalog["photos"] = sorted(photos, key=lambda p: (p.get("date", ""), p.get("id", "")))
 
-    # 相册定义以照片库里实际存在的文件夹为准。
-    # 四个主相册保持固定顺序，新文件夹接在后面，“待分类”放最后。
-    preferred = ["02_良辰吉日", "03_走走停停", "04_柴米油盐", "06_此心安处"]
+    # 相册定义：6 张固定卡在前，新文件夹接在后面。
+    # 新文件夹即使暂时是空的，也会先出现一张空相册页。
     folders: list[str] = [folder for folder in preferred if (LIBRARY / folder).exists()]
-    extra = sorted(
-        {
-            entry.get("folder")
-            for entry in catalog["photos"]
-            if entry.get("folder")
-            and entry.get("folder") not in preferred
-            and entry.get("folder") != "_待分类"
-        }
-    )
-    folders.extend(extra)
-    if any(entry.get("folder") == "_待分类" for entry in catalog["photos"]):
+    extra_folders = []
+    for directory in LIBRARY.iterdir():
+        if not directory.is_dir():
+            continue
+        name = directory.name
+        if name.startswith(".") or name in folders or name == "_待分类":
+            continue
+        if is_virtual_folder(name):
+            continue
+        extra_folders.append(name)
+    folders.extend(sorted(extra_folders, key=lambda value: value.lower()))
+    if any(
+        entry.get("folder") == "_待分类" and entry.get("status") != "missing"
+        for entry in photos
+    ):
         folders.append("_待分类")
 
     album_defs = []
@@ -391,7 +561,8 @@ def main() -> int:
 
     print(
         f"完成：新增 {added}，重复 {duplicates}，跳过 {skipped}，"
-        f"不支持/损坏 {unsupported}；照片总数 {len(site_photos)}。"
+        f"不支持 {unsupported}，损坏 {corrupt}，恢复/移动 {restored}；"
+        f"照片总数 {len(site_photos)}。"
     )
     print(f"网站数据：{SITE_DATA_PATH}")
     return 0

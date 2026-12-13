@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 
 type Props = {
   title: string;
-  version: string;
   tagline: string;
 };
 
-export default function SiteHeader({ title, version, tagline }: Props) {
+export default function SiteHeader({ title, tagline }: Props) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,7 +23,7 @@ export default function SiteHeader({ title, version, tagline }: Props) {
       <div className="header">
         <div className="logo">
           <h1>
-            <Link className="alogo" href="/" aria-label={title}>{title} <b>{version}</b></Link>
+            <Link className="alogo" href="/" aria-label={title}>{title}</Link>
           </h1>
         </div>
         <div className="word">

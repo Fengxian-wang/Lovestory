@@ -19,7 +19,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SiteHeader
           title={content.site.title}
-          version={content.site.version}
           tagline={content.site.tagline}
         />
         <main>{children}</main>

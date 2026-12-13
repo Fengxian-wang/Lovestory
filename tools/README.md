@@ -5,7 +5,8 @@
 - `build_site.py`：全库扫描、SHA256 对账、编号、缩略图、按文件夹分类、写 catalog、生成网站数据。
 - `make_review.py`：从 catalog 选最多 20 张没写说明的照片，生成 `review/待写.md`。
 - `read_review.py`：读取 `review/待写.md` 里填了字的条目，写回 catalog，并重建网站数据。
-- `prepare_simulation.py`：本地模拟用，只把一小批测试照片复制进 `00_Inbox`。
+- `selftest.py`：本地全链路自测；模拟入库、重复、损坏、改名、换相册、删除恢复、写说明、构建、预览和本地 Git 推送，结束后恢复真实台账。
+- `prepare_simulation.py`：早期的少量照片模拟脚本，现已被 `selftest.py` 覆盖。
 
 还没做：
 

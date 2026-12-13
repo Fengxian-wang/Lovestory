@@ -4,7 +4,7 @@
 
 GitHub Pages 的免费方案对应公开仓库。仓库公开，`public/photos/` 里的照片就能被任何人访问。
 
-- 如果这是给两个人自己看的纪念墙，不要直接推到公开仓库。
+- 如果这是给两个人自己看的照片墙，不要直接推到公开仓库。
 - 如果愿意公开，再按下面的步骤做。
 - 不想公开又想在线看，可以改用私密仓库 + 有权限的托管，或者只在本机预览。
 
@@ -59,6 +59,9 @@ cd C:\Users\Administrator\Desktop\LoveStory
 ## 6. 推送前检查
 
 ```powershell
+# 0. 全链路自测
+py -3 tools\selftest.py
+
 # 1. 本地构建
 npm run build
 
