@@ -46,14 +46,25 @@ GIT = ROOT / "bin" / "git" / "cmd" / "git.exe"
 PY = sys.executable
 NPM = shutil.which("npm") or shutil.which("npm.cmd") or "npm.cmd"
 
-TEST_ALBUM = "99_自测相册"
-EMPTY_ALBUM = "98_空相册"
+TEST_SCENE = "99_自测场景"
+EMPTY_SCENE = "98_空场景"
+TEST_CITY = "99_自测城"
+TEST_DAILY = "99_自测主题"
 TEST_INBOX_PHOTO = "selftest_inbox.jpg"
 TEST_DIRECT_PHOTO = "selftest_direct.jpg"
 TEST_DUP_PHOTO = "selftest_duplicate.jpg"
 TEST_HEIC = "selftest_photo.heic"
 TEST_BAD = "selftest_corrupt.jpg"
 TEST_CAPTION = "自测时写下的一句话。"
+
+TEST_DIRS = [
+    LIBRARY / "02_今日礼成" / TEST_SCENE,
+    LIBRARY / "02_今日礼成" / EMPTY_SCENE,
+    LIBRARY / "03_走走停停" / TEST_CITY,
+    LIBRARY / "04_柴米油盐" / TEST_DAILY,
+    INBOX / "02_今日礼成" / TEST_SCENE,
+    INBOX / "03_走走停停" / TEST_CITY,
+]
 
 
 def run(cmd: list[str], *, cwd: Path = ROOT, env: dict | None = None, quiet: bool = False) -> str:
@@ -121,6 +132,17 @@ def generated_map(data: dict) -> dict[str, dict]:
 
 def album_by_name(data: dict, name: str) -> dict | None:
     return next((album for album in data.get("albums", []) if album.get("name") == name), None)
+
+
+def section_by_name(data: dict, album_key: str, name: str) -> dict | None:
+    return next(
+        (
+            section
+            for section in data.get("sections", [])
+            if section.get("albumKey") == album_key and section.get("name") == name
+        ),
+        None,
+    )
 
 
 def copy_from_library(photo_id: str, target: Path) -> Path:
@@ -242,7 +264,7 @@ def cleanup(
         (PUBLIC / f"{photo_id}.jpg").unlink(missing_ok=True)
         (THUMBS / f"{photo_id}.jpg").unlink(missing_ok=True)
 
-    for folder in (LIBRARY / TEST_ALBUM, LIBRARY / EMPTY_ALBUM, INBOX / TEST_ALBUM):
+    for folder in TEST_DIRS:
         if folder.exists():
             for child in sorted(folder.rglob("*"), reverse=True):
                 if child.is_file():
@@ -295,8 +317,11 @@ def main() -> int:
         print(f"照片 {len(baseline_ids)} 张；备份在 {backup_dir}")
         assert_true(len(baseline_ids) == 13, f"基线应为 13 张，实际 {len(baseline_ids)}")
 
-        print("\n=== 1. Inbox 新相册 ===")
-        source = make_variant("P000002", INBOX / TEST_ALBUM / TEST_INBOX_PHOTO)
+        print("\n=== 1. Inbox 新照片进入场景 ===")
+        source = make_variant(
+            "P000002",
+            INBOX / "02_今日礼成" / TEST_SCENE / TEST_INBOX_PHOTO,
+        )
         assert_true(source.exists(), "Inbox 测试照片没生成成功")
         catalog = build()
         new_ids = record_new_ids(baseline_ids, catalog_map(catalog))
@@ -304,17 +329,23 @@ def main() -> int:
         assert_true(len(new_ids) == 1, f"Inbox 新照片应新增 1 条，实际 {len(new_ids)}")
         inbox_id = next(iter(new_ids))
         entry = catalog_map(catalog)[inbox_id]
-        assert_true(entry["album"] == "自测相册", f"新相册名不对：{entry['album']}")
+        assert_true(entry["album"] == "今日礼成", f"主相册名不对：{entry['album']}")
+        assert_true(entry["section"] == "自测场景", f"二级分类不对：{entry['section']}")
+        assert_true(
+            entry["folder"] == f"02_今日礼成/{TEST_SCENE}",
+            f"入库路径不对：{entry['folder']}",
+        )
         assert_true((ROOT / entry["path"]).exists(), "入库后的照片文件不存在")
         generated = read_json(GENERATED)
-        assert_true(album_by_name(generated, "自测相册") is not None, "网站数据没有新相册")
-        assert_true(album_by_name(generated, "自测相册")["count"] == 1, "新相册计数不对")
-        steps.append("Inbox 新相册：通过")
+        test_section = section_by_name(generated, "today", "自测场景")
+        assert_true(test_section is not None, "网站数据没有新场景")
+        assert_true(test_section["count"] == 1, "新场景计数不对")
+        steps.append("Inbox 新照片进入场景：通过")
 
-        print("\n=== 2. 直接放进已有相册文件夹 ===")
+        print("\n=== 2. 直接放进已有二级分类 ===")
         direct_source = make_variant(
             "P000005",
-            LIBRARY / "03_走走停停" / TEST_DIRECT_PHOTO,
+            LIBRARY / "04_柴米油盐" / TEST_DAILY / TEST_DIRECT_PHOTO,
         )
         assert_true(direct_source.exists(), "直接投放测试照片没生成成功")
         before_direct = set(catalog_map(read_json(CATALOG)))
@@ -324,19 +355,23 @@ def main() -> int:
         direct_id = next(iter(new_direct_ids))
         test_ids |= new_direct_ids
         entry = catalog_map(catalog)[direct_id]
-        assert_true(entry["folder"] == "03_走走停停", f"直接投放归错相册：{entry['folder']}")
+        assert_true(
+            entry["folder"] == f"04_柴米油盐/{TEST_DAILY}",
+            f"直接投放归错分类：{entry['folder']}",
+        )
+        assert_true(entry["section"] == "自测主题", f"直接投放二级分类不对：{entry['section']}")
         assert_true((ROOT / entry["path"]).exists(), "直接投放后的文件不存在")
         assert_true(not direct_source.exists(), "直接投放后旧文件名还在，应该已重命名")
-        steps.append("直接放进相册文件夹：通过")
+        steps.append("直接放进二级分类：通过")
 
-        print("\n=== 3. 新空文件夹自动成为空相册 ===")
-        (LIBRARY / EMPTY_ALBUM).mkdir(parents=True, exist_ok=True)
+        print("\n=== 3. 新空二级文件夹自动成为空场景 ===")
+        (LIBRARY / "02_今日礼成" / EMPTY_SCENE).mkdir(parents=True, exist_ok=True)
         build()
         generated = read_json(GENERATED)
-        empty_album = album_by_name(generated, "空相册")
-        assert_true(empty_album is not None, "空文件夹没有成为相册")
-        assert_true(empty_album["count"] == 0, "空相册计数不是 0")
-        steps.append("新空文件夹：通过")
+        empty_section = section_by_name(generated, "today", "空场景")
+        assert_true(empty_section is not None, "空文件夹没有成为空场景")
+        assert_true(empty_section["count"] == 0, "空场景计数不是 0")
+        steps.append("新空二级文件夹：通过")
 
         print("\n=== 4. 重复件 ===")
         inbox_path = ROOT / catalog_map(read_json(CATALOG))[inbox_id]["path"]
@@ -375,19 +410,24 @@ def main() -> int:
         assert_true((ROOT / after_entry["path"]).exists(), "改名恢复后的文件不存在")
         steps.append("改名恢复：通过")
 
-        print("\n=== 7. 换相册不换编号 ===")
+        print("\n=== 7. 换主相册/二级分类不换编号 ===")
         before_move = catalog_map(read_json(CATALOG))[direct_id]
         old_path = ROOT / before_move["path"]
-        new_dir = LIBRARY / "04_柴米油盐"
+        new_dir = LIBRARY / "03_走走停停" / TEST_CITY
+        new_dir.mkdir(parents=True, exist_ok=True)
         new_path = new_dir / old_path.name
         shutil.move(str(old_path), str(new_path))
         build()
         moved_entry = catalog_map(read_json(CATALOG))[direct_id]
-        assert_true(moved_entry["folder"] == "04_柴米油盐", "换相册后 folder 没更新")
-        assert_true(moved_entry["album"] == "柴米油盐", "换相册后 album 没更新")
-        assert_true((ROOT / moved_entry["path"]).exists(), "换相册后文件不存在")
-        assert_true(not list(DUP.glob(f"{direct_id}__*")), "换相册被误判成了重复件")
-        steps.append("换相册不换编号：通过")
+        assert_true(
+            moved_entry["folder"] == f"03_走走停停/{TEST_CITY}",
+            "换分类后 folder 没更新",
+        )
+        assert_true(moved_entry["album"] == "走走停停", "换分类后 album 没更新")
+        assert_true(moved_entry["section"] == "自测城", "换分类后 section 没更新")
+        assert_true((ROOT / moved_entry["path"]).exists(), "换分类后文件不存在")
+        assert_true(not list(DUP.glob(f"{direct_id}__*")), "换分类被误判成了重复件")
+        steps.append("换主相册/二级分类不换编号：通过")
 
         print("\n=== 8. 删除后恢复 ===")
         moved_path = ROOT / moved_entry["path"]
@@ -411,14 +451,18 @@ def main() -> int:
             catalog_map(read_json(CATALOG))[direct_id]["status"] == "missing",
             "删除后没有标 missing",
         )
-        readd = INBOX / TEST_ALBUM / "selftest_readd.jpg"
+        readd = INBOX / "03_走走停停" / TEST_CITY / "selftest_readd.jpg"
         readd.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(hold), str(readd))
         before_readd_ids = set(catalog_map(read_json(CATALOG)))
         build()
         readd_entry = catalog_map(read_json(CATALOG))[direct_id]
         assert_true(set(catalog_map(read_json(CATALOG))) == before_readd_ids, "重新放回不应新增编号")
-        assert_true(readd_entry["folder"] == TEST_ALBUM, "重新放回后相册没有按 Inbox 文件夹更新")
+        assert_true(
+            readd_entry["folder"] == f"03_走走停停/{TEST_CITY}",
+            "重新放回后分类没有按 Inbox 文件夹更新",
+        )
+        assert_true(readd_entry["section"] == "自测城", "重新放回后二级分类没有更新")
         assert_true(readd_entry["status"] != "missing", "重新放回后状态没有恢复")
         assert_true((ROOT / readd_entry["path"]).exists(), "重新放回后的文件不存在")
         steps.append("删除后从 Inbox 重新放回：通过")
@@ -450,12 +494,12 @@ def main() -> int:
         assert_true(generated_map(generated)[target_id]["caption"] == TEST_CAPTION, "网站数据没有拿到说明")
         steps.append("待写清单与写回：通过")
 
-        print("\n=== 11. Next 静态构建（含新相册） ===")
+        print("\n=== 11. Next 静态构建（含新二级分类） ===")
         npm_run()
-        new_album = album_by_name(read_json(GENERATED), "自测相册")
-        assert_true(new_album is not None, "构建前找不到自测相册")
-        page = ROOT / "out" / "album" / new_album["key"] / "index.html"
-        assert_true(page.exists(), f"新相册页面没有生成：{page}")
+        new_section = section_by_name(read_json(GENERATED), "travel", "自测城")
+        assert_true(new_section is not None, "构建前找不到自测城分类")
+        page = ROOT / "out" / "album" / "travel" / new_section["key"] / "index.html"
+        assert_true(page.exists(), f"新二级分类页面没有生成：{page}")
         steps.append("Next 静态构建：通过")
 
         print("\n=== 12. GitHub Pages 子路径构建 ===")
@@ -463,8 +507,10 @@ def main() -> int:
         env["NEXT_PUBLIC_BASE_PATH"] = "/LoveStory"
         npm_run(env=env, quiet=True)
         index = (ROOT / "out" / "index.html").read_text(encoding="utf-8", errors="replace")
+        section_page = page.read_text(encoding="utf-8", errors="replace")
         assert_true("/LoveStory/photos/" in index, "子路径构建没有带 /LoveStory/photos")
-        assert_true(f'/LoveStory/album/{new_album["key"]}/' in index, "子路径相册链接不对")
+        assert_true("/LoveStory/album/travel/" in index, "子路径相册链接不对")
+        assert_true("/LoveStory/photos/" in section_page, "二级分类页没有带子路径照片")
         steps.append("GitHub Pages 子路径构建：通过")
 
         print("\n=== 13. 本地 HTTP 预览 ===")
@@ -476,9 +522,11 @@ def main() -> int:
         )
         try:
             assert_true(wait_http("http://127.0.0.1:8099/") == 200, "首页不是 200")
-            album_url = f'http://127.0.0.1:8099/album/{new_album["key"]}/'
-            assert_true(wait_http(album_url) == 200, "新相册页不是 200")
-            photo_id = next(iter(test_ids))
+            section_url = (
+                f"http://127.0.0.1:8099/album/travel/{new_section['key']}/"
+            )
+            assert_true(wait_http(section_url) == 200, "新二级分类页不是 200")
+            photo_id = direct_id
             photo_url = f"http://127.0.0.1:8099/photos/{photo_id}.jpg"
             assert_true(wait_http(photo_url) == 200, "照片不是 200")
         finally:
@@ -516,6 +564,10 @@ def main() -> int:
         final_generated = read_json(GENERATED)
         assert_true(len(catalog_map(final_catalog)) == 13, "清理后不是 13 张")
         assert_true(len(final_generated["albums"]) == 6, "清理后不是 6 个相册")
+        assert_true(
+            len(final_generated["sections"]) == len(baseline_generated["sections"]),
+            "清理后二级分类数量没有回到基线",
+        )
 
         print("\n=== 16. 最终构建 ===")
         npm_run(quiet=True)

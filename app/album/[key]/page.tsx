@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import PhotoWall from "@/components/photo-wall";
-import { photoData, photosForAlbum } from "@/lib/photo-data";
+import SectionGrid from "@/components/section-grid";
+import StoryPage from "@/components/story-page";
+import TimeWall from "@/components/time-wall";
+import {
+  photoData,
+  photosForAlbum,
+  sectionsForAlbum,
+} from "@/lib/photo-data";
 
 type Props = {
   params: Promise<{ key: string }>;
@@ -32,8 +38,18 @@ export default async function AlbumPage({ params }: Props) {
     notFound();
   }
 
+  if (album.kind === "story") {
+    return <StoryPage story={photoData.story} />;
+  }
+
+  const sections = sectionsForAlbum(album.key);
   const photos = photosForAlbum(album);
-  const isTimeline = album.key === "timeline";
+  const isLibrary = album.kind === "library";
+  const ruleText = isLibrary
+    ? `${photos.length} 张照片`
+    : album.kind === "collection"
+      ? `${sections.length} 组 · ${album.countLabel}`
+      : album.countLabel;
 
   return (
     <>
@@ -45,15 +61,15 @@ export default async function AlbumPage({ params }: Props) {
         <h2>{album.name}</h2>
         <p className="album-subtitle">{album.subtitle}</p>
         <div className="album-rule">
-          <span>{photos.length} 张照片</span>
+          <span>{ruleText}</span>
         </div>
       </header>
 
-      <PhotoWall
-        photos={photos}
-        groupByMonth={isTimeline}
-        emptyText="这一页还空着。把照片放进对应的文件夹，再整理一次就好。"
-      />
+      {isLibrary ? (
+        <TimeWall photos={photos} />
+      ) : (
+        <SectionGrid sections={sections} />
+      )}
     </>
   );
 }

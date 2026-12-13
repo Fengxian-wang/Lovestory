@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "key": "family",
+      "name": "亲爱的家人",
+      "subtitle": "父母、双方父母、家里人"
+    },
+    {
+      "key": "friends",
+      "name": "老友记",
+      "subtitle": "朋友、同学、多年老友"
+    },
+    {
+      "key": "together",
+      "name": "大团圆",
+      "subtitle": "人齐了，坐满一桌"
+    }
+  ],
+  "photos": {
+    "family": ["P000001", "P000002", "P000012"],
+    "friends": ["P000009", "P000005"],
+    "together": ["P000003", "P000011"]
+  }
+}

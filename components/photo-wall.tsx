@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { asset } from "@/lib/asset";
-import { prettyDate, type Photo } from "@/lib/photo-data";
+import { dayLabel, prettyDate, type Photo } from "@/lib/photo-data";
 
 type Props = {
   photos: Photo[];
-  groupByMonth?: boolean;
+  groupBy?: "none" | "month" | "day";
   emptyText?: string;
 };
 
@@ -19,7 +19,7 @@ function monthLabel(date: string): string {
 
 export default function PhotoWall({
   photos,
-  groupByMonth = false,
+  groupBy = "none",
   emptyText = "这一页还空着。",
 }: Props) {
   const [active, setActive] = useState<Photo | null>(null);
@@ -38,10 +38,15 @@ export default function PhotoWall({
   }, [active]);
 
   const groups = useMemo(() => {
-    if (!groupByMonth) return [{ key: "all", label: "", photos }];
+    if (groupBy === "none") return [{ key: "all", label: "", photos }];
     const buckets = new Map<string, Photo[]>();
     for (const photo of photos) {
-      const key = photo.date ? photo.date.slice(0, 7) : "unknown";
+      const key =
+        groupBy === "day"
+          ? photo.date || "unknown"
+          : photo.date
+            ? photo.date.slice(0, 7)
+            : "unknown";
       const bucket = buckets.get(key) ?? [];
       bucket.push(photo);
       buckets.set(key, bucket);
@@ -50,10 +55,13 @@ export default function PhotoWall({
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([key, items]) => ({
         key,
-        label: monthLabel(items[0]?.date ?? ""),
+        label:
+          groupBy === "day"
+            ? dayLabel(items[0]?.date ?? "")
+            : monthLabel(items[0]?.date ?? ""),
         photos: items,
       }));
-  }, [groupByMonth, photos]);
+  }, [groupBy, photos]);
 
   if (photos.length === 0) {
     return <p className="photo-wall-empty">{emptyText}</p>;

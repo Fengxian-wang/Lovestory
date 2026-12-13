@@ -57,6 +57,7 @@ def main() -> int:
                 f"## {photo['id']}",
                 "",
                 f"- 相册：{photo.get('album', '')}",
+                f"- 分类：{photo.get('section', '')}",
                 f"- 日期：{photo.get('date', '')}",
                 f"- 缩略图：{thumb}",
                 f"- 原图：{original}",

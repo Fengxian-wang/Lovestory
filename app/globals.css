@@ -2262,6 +2262,157 @@ textarea {
   line-height: 1.7;
 }
 
+.album-copy-main {
+  min-width: 0;
+}
+
+.section-date-range {
+  display: block;
+  margin-top: 0.35rem;
+  color: #b4aaa1;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+/* time wall */
+.time-wall {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 5rem;
+}
+
+.time-year + .time-year {
+  margin-top: 4.2rem;
+}
+
+.time-year-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 0.2rem 0.9rem;
+  border-bottom: 2px solid #e4d8cb;
+}
+
+.time-year-head span {
+  color: #4b423b;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.time-year-head i {
+  color: #b0a69d;
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.time-month {
+  margin-top: 1.7rem;
+}
+
+.time-month .photo-wall {
+  margin-top: 1rem;
+  margin-bottom: 2.4rem;
+}
+
+/* story */
+.story {
+  width: min(1000px, calc(100% - 2rem));
+  margin: 0 auto 6rem;
+}
+
+.story-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+  gap: 1.2rem;
+  align-items: end;
+}
+
+.story-photo {
+  margin: 0;
+}
+
+.story-photo img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 38px rgba(95, 80, 66, 0.16);
+}
+
+.story-photo-main img {
+  aspect-ratio: 4 / 3;
+}
+
+.story-photo-side img {
+  aspect-ratio: 3 / 4;
+}
+
+.story-photo figcaption {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  padding: 0.65rem 0.25rem 0;
+  color: #b0a69d;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.story-photo figcaption i {
+  overflow: hidden;
+  color: #8d837b;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-body {
+  width: min(700px, 100%);
+  margin: 3.2rem auto 0;
+}
+
+.story-lead {
+  margin: 0 0 1rem;
+  color: #8d837b;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.05rem;
+  line-height: 2;
+  text-align: center;
+}
+
+.story-chapter {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.7rem 0;
+  border-top: 1px solid #e7dfd7;
+}
+
+.story-index {
+  padding-top: 0.15rem;
+  color: #b18d72;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+
+.story-chapter h3 {
+  margin: 0;
+  color: #4b423b;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.story-chapter p {
+  margin: 0.75rem 0 0;
+  color: #8d837b;
+  font-size: 0.92rem;
+  line-height: 2;
+}
+
 body.is-lightbox-open {
   overflow: hidden;
 }
@@ -2356,6 +2507,37 @@ body.is-lightbox-open {
     right: 1rem;
     bottom: 2.6rem;
     left: 1rem;
+  }
+
+  .time-year-head {
+    padding-bottom: 0.7rem;
+  }
+
+  .time-year-head span {
+    font-size: 2rem;
+  }
+
+  .time-year + .time-year {
+    margin-top: 3rem;
+  }
+
+  .story-photos {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .story-photo-side img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .story-body {
+    margin-top: 2.4rem;
+  }
+
+  .story-chapter {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.4rem 0;
   }
 
   .lg-sidebar {
